@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Question!</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #ffe4e1; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 90%; }
+        h1 { color: #ff4d6d; font-size: 24px; }
+        .step { display: none; }
+        .step.active { display: block; }
+        input, select { width: 100%; padding: 10px; margin: 15px 0; border: 2px solid #ff4d6d; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+        button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-size: 18px; transition: 0.3s; }
+        button:hover { background: #c9184a; transform: scale(1.05); }
+        .kylie-gif { width: 100%; border-radius: 10px; display: none; margin-top: 15px; }
+        label { display:block; text-align:left; font-weight:600; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+<div class="card" role="form" aria-labelledby="formTitle">
+    <!-- Step 1: Coming Out -->
+    <div id="step1" class="step active">
+        <h1 id="formTitle">Hey! Quick question...</h1>
+        <p>When are you free to come out? 🍕</p>
+        <label for="dateInput">Date / Time</label>
+        <input type="text" id="dateInput" placeholder="e.g. Saturday at 7pm" aria-label="Suggested date and time">
+        <button type="button" onclick="nextStep(2)">Next →</button>
+    </div>
+
+    <!-- Step 2: Kylie Jenner -->
+    <div id="step2" class="step">
+        <h1>Crucial Follow-up:</h1>
+        <p>Are you actually Kylie Jenner? 💄</p>
+        <label for="kylieSelect">Select an option</label>
+        <select id="kylieSelect" onchange="toggleGif()">
+            <option value="no">No, sadly.</option>
+            <option value="yes">Yes, obviously.</option>
+            <option value="maybe">I might be...</option>
+        </select>
+        <button type="button" onclick="finish()">Submit</button>
+        <img id="kylieGif" class="kylie-gif" alt="Kylie celebration gif" src="https://media.giphy.com/media/l2Sq86M8h0uX2/giphy.gif">
+    </div>
+
+    <!-- Step 3: Final Response -->
+    <div id="step3" class="step">
+        <h1 id="finalTitle">Perfect!</h1>
+        <p id="finalMessage"></p>
+        <button type="button" onclick="location.reload()">Reset</button>
+    </div>
+</div>
+
+<script>
+    function nextStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        // move focus to first input in the step for keyboard users
+        const firstInput = document.querySelector('#step' + step + ' input, #step' + step + ' select, #step' + step + ' button');
+        if (firstInput) firstInput.focus();
+    }
+
+    function toggleGif() {
+        const isKylie = document.getElementById('kylieSelect').value;
+        const gif = document.getElementById('kylieGif');
+        gif.style.display = (isKylie === 'yes') ? 'block' : 'none';
+    }
+
+    function finish() {
+        const date = document.getElementById('dateInput').value || 'a time you pick';
+        const isKylie = document.getElementById('kylieSelect').value;
+        const message = document.getElementById('finalMessage');
+        const title = document.getElementById('finalTitle');
+
+        if (isKylie === 'yes') {
+            title.innerText = "OMG KYLIE?!";
+            message.innerText = `I'll have my people call your people for ${date}. See you at the private jet terminal. 💅`;
+        } else if (isKylie === 'maybe') {
+            title.innerText = "Ooo mysterious...";
+            message.innerText = `Works for me — I'll see you on ${date}!`;
+        } else {
+            title.innerText = "Perfect!";
+            message.innerText = `Great, I'll see you on ${date}! (Even if you aren't a billionaire).`;
+        }
+        nextStep(3);
+    }
+</script>
+
+</body>
+</html>
